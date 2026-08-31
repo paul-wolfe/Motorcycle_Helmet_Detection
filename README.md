@@ -5,6 +5,7 @@ A computer‑vision pipeline developed for the AI City Challenge 2023 (CVPR), fo
 *Disclaimer: This project was completed in 2023 for educational purposes, AI was NOT used for any portion.*
 
 ---
+<img width="523" height="524" alt="image" src="https://github.com/user-attachments/assets/f28485e8-300e-4405-bd6a-43d124abc0b4" />
 
 ## Overview
 
@@ -102,15 +103,13 @@ Although frame‑level accuracy is imperfect, real‑world performance is likely
 
 ## Discussion & Reflections
 
-### Model Strengths
-- Reliable detection of large, centered riders  
-- Temporal redundancy improves practical accuracy  
-- Pretrained YOLOv5 backbone accelerates convergence  
+A central takeaway from the YOLOv5 portion of the project was how much of the final performance depended not on the model architecture, but on the quality and structure of the dataset. Preparing the raw videos, reorganizing labels, converting bounding boxes, and building a consistent train/val/test split required many small decisions. Choices such as whether to downsample images, how to handle class indexing, or how aggressively to prune redundant frames all shaped the model’s learning dynamics. Fortunately, developing this pipeline was a generally pleasant experience getting to problem solve and optimize each step.
 
-### Model Limitations
-- Small, distant riders are difficult to classify  
-- Compression reduces pixel detail for background targets  
-- Frame‑level mAP underestimates real‑world detection reliability  
+In hindsight, downscaling all images to 640×640 should have been done earlier. This single change dramatically reduced memory pressure, enabled training on Google Colab, and did so with minimal loss in performance. Similarly, the dataset contained substantial redundancy due to consecutive video frames being nearly identical. A more deliberate frame‑sampling strategy or augmentation‑based expansion would likely have produced a more efficient dataset without sacrificing representativeness.
+
+The trained YOLOv5 model demonstrated strong practical performance: even when it failed to detect a motorcycle in every frame, it reliably detected each rider at least once during their time in view. This highlights a key distinction between frame‑level mAP and sequence‑level utility. In real deployments, temporal continuity provides natural robustness.
+
+Finally, the project revealed an opportunity for future work: incorporating temporal information directly into the detection pipeline. The dataset includes track_id values linking objects across frames, and leveraging this continuity could improve consistency for small or distant targets. Although not implemented here, this direction remains promising.
 
 ---
 

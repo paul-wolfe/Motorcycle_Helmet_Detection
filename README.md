@@ -109,6 +109,8 @@ In hindsight, downscaling all images to 640×640 should have been done earlier. 
 
 The trained YOLOv5 model demonstrated strong practical performance: even when it failed to detect a motorcycle in every frame, it reliably detected each rider at least once during their time in view. This highlights a key distinction between frame‑level mAP and sequence‑level utility. In real deployments, temporal continuity provides natural robustness.
 
+One signifcant challenge was the imbalanced dataset which had proportionally scarce instances of passengers (both 1 and 2 position) wearing helmets, and similarly, very few instances of passenger 2 at all. Accordingly, this was an area the model struggled the most with given the limited training available in the dataset. Methods such as data augmentation could help bolster the training data available, and increasing the cost for misclassifying these rarer cases could help force the model to learn them better. Additional logic could also be incorporated into the model to take advantage of the fact that in order for a passenger (2nd position) to be present, we must also find a driver and passenger (1st position) present. 
+
 Finally, the project revealed an opportunity for future work: incorporating temporal information directly into the detection pipeline. The dataset includes track_id values linking objects across frames, and leveraging this continuity could improve consistency for small or distant targets. Although not implemented here, this direction remains promising.
 
 ---

@@ -2,7 +2,7 @@
 """
 Created on Fri Apr 14 10:07:41 2023
 
-@author: pau_locale
+@author: ###########
 """
 
 import pandas as pd
@@ -22,7 +22,7 @@ iterate through new .txt files and append
 5. append files to common results.txt file
 '''
 
-os.chdir(r'D:\SYDE675\Project\yolov5\runs\detect\syde_test_detect_recorded2\labels')
+os.chdir(r'##########\yolov5\runs\detect\syde_test_detect_recorded2\labels')
 txtfiles = os.listdir()
 for i in txtfiles:
     #extract video number and frame number
@@ -49,12 +49,12 @@ for i in txtfiles:
     
     #save as individual file
     filename = f"{video}" + "_" + f"{frame:03d}" + ".txt"
-    save_path = r'D:\SYDE675\Project\yolov5\runs\detect\syde_test_detect_recorded2\cleaned_labels\%s' %filename
+    save_path = r'#############\yolov5\runs\detect\syde_test_detect_recorded2\cleaned_labels\%s' %filename
     file.to_csv(save_path, index=False, header=False)
 
-os.chdir(r'D:\SYDE675\Project\yolov5\runs\detect\syde_test_detect_recorded2\cleaned_labels')
+os.chdir(r'############\yolov5\runs\detect\syde_test_detect_recorded2\cleaned_labels')
 cleaned_labels = os.listdir()
-with open(r'D:\SYDE675\Project\yolov5\runs\detect\syde_test_detect_recorded2\final_results.txt', 'w') as file:
+with open(r'###############\yolov5\runs\detect\syde_test_detect_recorded2\final_results.txt', 'w') as file:
     input_lines = fileinput.input(cleaned_labels)
     file.writelines(input_lines)
 

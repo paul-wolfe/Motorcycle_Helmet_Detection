@@ -2,15 +2,15 @@
 """
 Created on Fri Apr  7 14:58:17 2023
 
-@author: pau_locale
+@author: #########
 """
 
 import numpy as np
 import cv2
 import os
 
-vid_dir = r'D:\SYDE675\Project\Train_data\aicity2023_track5\videos'
-save_dir = r'D:\SYDE675\Project\data\Train\images'
+vid_dir = vid_dir_placeholder
+save_dir = save_dir_placeholder
 
 frame_count = 1 
 

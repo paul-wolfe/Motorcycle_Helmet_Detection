@@ -9,7 +9,7 @@ A computer‑vision pipeline developed for the AI City Challenge 2023 (CVPR), fo
 
 ## Overview
 
-The AI City Challenge provides 100 labelled traffic‑camera video clips for training models capable of detecting motorcycle riders and determining whether they are wearing helmets. Participants submit predictions on a withheld test set, with performance evaluated using mean average precision (mAP).
+The AI City Challenge provides 100 labelled traffic‑camera video clips for training models capable of detecting motorcycle riders and determining whether they are wearing helmets. Participants submit predictions on a withheld test set, with performance evaluated as the prediction accuracy across classes.
 
 This project implements a full end‑to‑end pipeline:
 
@@ -18,7 +18,7 @@ This project implements a full end‑to‑end pipeline:
 - Run inference on unseen competition videos  
 - Convert predictions back into the challenge’s required submission format  
 
-The final model achieved **~70% mAP**, placing **5th overall** on the challenge leaderboard (unsubmitted).
+The final model achieved **~70% accuracy**, placing **5th overall** on the challenge leaderboard (unsubmitted).
 
 ---
 
@@ -33,7 +33,7 @@ The final model achieved **~70% mAP**, placing **5th overall** on the challenge 
   - Small, distant targets represented by very few pixels  
   - Compression artifacts reducing detail in background regions  
 
-Although frame‑level accuracy is imperfect, real‑world performance is likely higher because riders typically appear across many consecutive frames. The model reliably detects each rider at least once during their time in view.
+Although frame‑level accuracy is imperfect, real‑world performance is likely higher because riders typically appear across many consecutive frames. During analysis, I observed the model fairly reliably detects each rider at least once during their time in view.
 
 ---
 
@@ -55,9 +55,9 @@ Although frame‑level accuracy is imperfect, real‑world performance is likely
 
 #### Convert bounding boxes to YOLO format  
 **Script:** `ground_truth_organize.py`  
-- Converts pixel coordinates → YOLO format  
+- Converts pixel coordinates to YOLO format  
 - Normalizes values to [0, 1]  
-- Ensures compatibility with YOLOv5 training  
+- Ensures compatibility with YOLOv5 training method
 
 #### Create 80‑10‑10 train/val/test split  
 **Script:** `data_train_val_test.py`  
@@ -82,7 +82,8 @@ Although frame‑level accuracy is imperfect, real‑world performance is likely
 #### Train for 30 epochs (batch size 16)  
 **Script:** YOLOv5 `train.py`  
 - Runs full training loop  
-- Logs losses and validation metrics  
+- Logs losses and validation metrics
+- Monitored training curves to ensure a majority of performance was obtained without overfitting 
 
 ---
 
@@ -90,7 +91,7 @@ Although frame‑level accuracy is imperfect, real‑world performance is likely
 
 #### Run inference on competition videos  
 **Script:** YOLOv5 `detect.py`  
-- Produces YOLO‑format predictions for each frame  
+- Produces YOLO‑format predictions for each frame using test data
 
 #### Convert predictions to challenge format  
 **Script:** `results_consolidation.py`  
@@ -105,11 +106,11 @@ Although frame‑level accuracy is imperfect, real‑world performance is likely
 
 A central takeaway from the YOLOv5 portion of the project was how much of the final performance depended not on the model architecture, but on the quality and structure of the dataset. Preparing the raw videos, reorganizing labels, converting bounding boxes, and building a consistent train/val/test split required many small decisions. Choices such as whether to downsample images, how to handle class indexing, or how aggressively to prune redundant frames all shaped the model’s learning dynamics. Fortunately, developing this pipeline was a generally pleasant experience getting to problem solve and optimize each step.
 
-In hindsight, downscaling all images to 640×640 should have been done earlier. This single change dramatically reduced memory pressure, enabled training on Google Colab, and did so with minimal loss in performance. Similarly, the dataset contained substantial redundancy due to consecutive video frames being nearly identical. A more deliberate frame‑sampling strategy or augmentation‑based expansion would likely have produced a more efficient dataset without sacrificing representativeness.
+In hindsight, downscaling all images to 640×640 should have been done earlier. This single change dramatically reduced memory pressure, enabled training on Google Colab, and did so with minimal loss in performance (the latter of which is still fascinating to me). Similarly, the dataset contained substantial redundancy due to consecutive video frames being nearly identical. A more deliberate frame‑sampling strategy or augmentation‑based expansion would likely have produced a more efficient dataset without sacrificing representativeness.
 
-The trained YOLOv5 model demonstrated strong practical performance: even when it failed to detect a motorcycle in every frame, it reliably detected each rider at least once during their time in view. This highlights a key distinction between frame‑level mAP and sequence‑level utility. In real deployments, temporal continuity provides natural robustness.
+The trained YOLOv5 model demonstrated strong practical performance: even when it failed to detect a motorcycle in every frame, it reliably detected each rider at least once during their time in view. This highlights a key distinction between frame‑level mAP and sequence‑level utility. In real deployments, temporal continuity provides a natural robustness.
 
-One signifcant challenge was the imbalanced dataset which had proportionally scarce instances of passengers (both 1 and 2 position) wearing helmets, and similarly, very few instances of passenger 2 at all. Accordingly, this was an area the model struggled the most with given the limited training available in the dataset. Methods such as data augmentation could help bolster the training data available, and increasing the cost for misclassifying these rarer cases could help force the model to learn them better. Additional logic could also be incorporated into the model to take advantage of the fact that in order for a passenger (2nd position) to be present, we must also find a driver and passenger (1st position) present. 
+One signifcant challenge was the imbalanced dataset which had proportionally scarce instances of passengers (both 1 and 2 position) wearing helmets, and similarly, very few instances of passenger 2 at all. Accordingly, this was an area the model struggled the most with given the limited training data available in the dataset. Methods such as data augmentation could help bolster the training data available, and increasing the cost for misclassifying these rarer cases could help force the model to learn them better (though with such few samples, this would likely still struggle to generalize). Additional logic could also be incorporated into the model to take advantage of the fact that in order for a passenger (2nd position) to be present, we must also find a driver and passenger (1st position) present. 
 
 Finally, the project revealed an opportunity for future work: incorporating temporal information directly into the detection pipeline. The dataset includes track_id values linking objects across frames, and leveraging this continuity could improve consistency for small or distant targets. Although not implemented here, this direction remains promising.
 

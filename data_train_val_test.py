@@ -2,7 +2,7 @@
 """
 Created on Mon Apr 10 13:41:21 2023
 
-@author: pau_locale
+@author: ##########
 """
 
 import os
@@ -12,8 +12,8 @@ import shutil
 #split into 80-10-10
 #19864 starting images
 
-fulldata_images = 'D:\SYDE675\Project\datasets\Train\images'
-fulldata_labels = 'D:\SYDE675\Project\datasets\Train\labels'
+fulldata_images = '###########\Train\images'
+fulldata_labels = '###########\Train\labels'
 
 dirs = os.listdir(fulldata_images)
 
@@ -34,23 +34,23 @@ np.random.shuffle(dirs)
 val_files = dirs[0:1986] #10% of train, 1986 images for val and test
 test_files = dirs[1986:3972]
 
-os.chdir('D:\SYDE675\Project\datasets')
+os.chdir('##########\datasets')
 
 for i in val_files:
-    shutil.move(r'D:\SYDE675\Project\datasets\train\images\%s' %i, r'D:\SYDE675\Project\datasets\valid\images\%s' %i)
+    shutil.move(r'##########\train\images\%s' %i, r'###########\valid\images\%s' %i)
     
     #move matching text file to labels folder if text file exists
     txtfile = i[0:7] + '.txt'
-    exists = os.path.exists(r'D:\SYDE675\Project\datasets\train\labels\%s' %txtfile)
+    exists = os.path.exists(r'##########\train\labels\%s' %txtfile)
     if exists:
-        shutil.move(r'D:\SYDE675\Project\datasets\train\labels\%s' %txtfile, r'D:\SYDE675\Project\datasets\valid\labels\%s' %txtfile)
+        shutil.move(r'###########\train\labels\%s' %txtfile, r'##############\valid\labels\%s' %txtfile)
 
 
 for i in test_files:
-    shutil.move(r'D:\SYDE675\Project\datasets\train\images\%s' %i, r'D:\SYDE675\Project\datasets\test\images\%s' %i)
+    shutil.move(r'##############\train\images\%s' %i, r'###########\test\images\%s' %i)
     
     #move matching text file to labels folder if text file exists
     txtfile = i[0:7] + '.txt'
-    exists = os.path.exists(r'D:\SYDE675\Project\datasets\train\labels\%s' %txtfile)
+    exists = os.path.exists(r'###########\train\labels\%s' %txtfile)
     if exists:
-        shutil.move(r'D:\SYDE675\Project\datasets\train\labels\%s' %txtfile, r'D:\SYDE675\Project\datasets\test\labels\%s' %txtfile)
+        shutil.move(r'###########\train\labels\%s' %txtfile, r'############\test\labels\%s' %txtfile)

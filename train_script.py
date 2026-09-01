@@ -2,7 +2,7 @@
 """
 Created on Mon Apr 10 16:59:13 2023
 
-@author: pau_locale
+@author: #######
 """
 
 import torch
@@ -11,16 +11,16 @@ from comet_ml import Experiment
 from comet_ml.integration.pytorch import log_model
 
 experiment = Experiment(
-  api_key = "Muw8AXpMyCqjkQ0HDMpnLGVke",
-  project_name = "SYDE675_Project",
-  workspace="vaelra"
+  api_key = "#####",
+  project_name = "##########",
+  workspace="########"
 )
 
 
-# Initialize and train your model
-# model = TheModelClass()
-# train(model)
+# Initialize and train the model
+model = TheModelClass()
+train(model)
 
-# Seamlessly log your Pytorch model
+# Log the Pytorch model
 log_model(experiment, model, model_name="yolov5_syde_v1")
 

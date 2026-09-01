@@ -2,14 +2,14 @@
 """
 Created on Tue Apr 11 18:27:21 2023
 
-@author: pau_locale
+@author: ########
 """
 
 import cv2
 import os
 
-trainfull_path = r'D:\SYDE675\Project\datasets\valid_full\images' + "\\"
-train_path = r'D:\SYDE675\Project\datasets\valid\images' + "\\"
+trainfull_path = r'###########\datasets\valid_full\images' + "\\"
+train_path = r'###########\datasets\valid\images' + "\\"
 
 os.chdir(trainfull_path)
 imgs_name = os.listdir()

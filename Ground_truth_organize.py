@@ -2,15 +2,15 @@
 """
 Created on Fri Apr  7 22:08:41 2023
 
-@author: pau_locale
+@author: ########
 """
 
 import pandas as pd
 import numpy as np
 import os
 
-labels = pd.read_csv(r'D:\SYDE675\Project\Train_data\aicity2023_track5\labels.txt', header = None)
-raw_data = pd.read_csv(r'D:\SYDE675\Project\Train_data\aicity2023_track5\gt.txt', 
+labels = pd.read_csv(r'###########\Train_data\aicity2023_track5\labels.txt', header = None)
+raw_data = pd.read_csv(r'##########\Train_data\aicity2023_track5\gt.txt', 
                        names = ['video', 'frame', 'track_id', 'x_center', 'y_center', 'width', 'height', 'class'])
 
 data = raw_data.drop(raw_data.columns[2], axis=1) #remove track_id
@@ -31,7 +31,7 @@ data = data[['video', 'frame', 'class', 'x_center', 'y_center', 'width', 'height
 
 #Separate out boxes into individual frames, if no bounding boxes present do not make a txt file
 #format each file to <class> <x_center> <y_center> <width> <height>
-os.chdir(r'D:\SYDE675\Project\data\Train\labels')
+os.chdir(r'###########\data\Train\labels')
 for i in range(len(data)):
     filename = f"{data.video[i]:03}" + "_" + f"{data.frame[i]:03}" + ".txt"
     data_write = data[(data['video']==data.video[i]) & (data['frame']==data.frame[i])]  #pull rows for current txt file
